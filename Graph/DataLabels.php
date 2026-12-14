@@ -362,7 +362,7 @@ class DataLabels
             $result['shape'] = $this->shape;
         }
         if (!is_null($this->style)) {
-            $result['style'] = (array)$this->style;
+            $result['style'] = $this->style->toArray();
         }
         if (!is_null($this->useHTML)) {
             $result['useHTML'] = $this->useHTML;

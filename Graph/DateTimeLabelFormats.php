@@ -9,6 +9,7 @@ class DateTimeLabelFormats
     private ?string $minute      = null;
     private ?string $hour        = null;
     private ?string $day         = null;
+    private ?string $dayBoundary = null;
     private ?string $week        = null;
     private ?string $month       = null;
     private ?string $year        = null;
@@ -63,6 +64,19 @@ class DateTimeLabelFormats
         $this->day = $day;
     }
 
+    public function getDayBoundary(): ?string
+    {
+        return $this->dayBoundary;
+    }
+
+    /**
+     * Format of the ticks where a new day starts on an axis with hourly ticks (Highcharts 13 formats those with the hour format otherwise)
+     */
+    public function setDayBoundary(?string $dayBoundary): void
+    {
+        $this->dayBoundary = $dayBoundary;
+    }
+
     public function getWeek(): ?string
     {
         return $this->week;
@@ -109,7 +123,9 @@ class DateTimeLabelFormats
         if (!is_null($this->hour)) {
             $result['hour'] = $this->hour;
         }
-        if (!is_null($this->day)) {
+        if (!is_null($this->dayBoundary)) {
+            $result['day'] = array_filter(['main' => $this->day, 'boundary' => $this->dayBoundary], fn(?string $format): bool => !is_null($format));
+        } elseif (!is_null($this->day)) {
             $result['day'] = $this->day;
         }
         if (!is_null($this->week)) {

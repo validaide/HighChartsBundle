@@ -20,10 +20,10 @@ jobs:
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22.24.0'
 
       - name: Install PHP Dependencies
         run: composer install --optimize-autoloader --prefer-dist
@@ -41,7 +41,7 @@ jobs:
 
       # The version the app installs; its Puppeteer downloads the Chrome it needs
       - name: Install highcharts-export-server
-        run: npm install -g highcharts-export-server@5.1.0
+        run: npm install -g highcharts-export-server@6.0.0
 
       - name: Unit Tests
         run: vendor/bin/phpunit
