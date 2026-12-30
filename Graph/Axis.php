@@ -28,6 +28,9 @@ class Axis
     private ?int                  $lineWidth             = null;
     private ?string               $tickmarkPlacement     = null;
     private ?string               $gridLineInterpolation = null;
+    private ?int                  $minorTickLength       = null;
+    private ?int                  $minorTicksPerMajor    = null;
+    private ?int                  $offset                = null;
     private ?bool                 $reversedStacks        = null;
 
     public function __construct()
@@ -287,6 +290,36 @@ class Axis
         $this->reversedStacks = $reversedStacks;
     }
 
+    public function getMinorTickLength(): ?int
+    {
+        return $this->minorTickLength;
+    }
+
+    public function setMinorTickLength(?int $minorTickLength): void
+    {
+        $this->minorTickLength = $minorTickLength;
+    }
+
+    public function getMinorTicksPerMajor(): ?int
+    {
+        return $this->minorTicksPerMajor;
+    }
+
+    public function setMinorTicksPerMajor(?int $minorTicksPerMajor): void
+    {
+        $this->minorTicksPerMajor = $minorTicksPerMajor;
+    }
+
+    public function getOffset(): ?int
+    {
+        return $this->offset;
+    }
+
+    public function setOffset(?int $offset): void
+    {
+        $this->offset = $offset;
+    }
+
     public function toArray(): array
     {
         $result = [];
@@ -391,6 +424,18 @@ class Axis
 
         if (!is_null($this->gridLineInterpolation)) {
             $result['gridLineInterpolation'] = $this->gridLineInterpolation;
+        }
+
+        if (!is_null($this->minorTickLength)) {
+            $result['minorTickLength'] = $this->minorTickLength;
+        }
+
+        if (!is_null($this->minorTicksPerMajor)) {
+            $result['minorTicksPerMajor'] = $this->minorTicksPerMajor;
+        }
+
+        if (!is_null($this->offset)) {
+            $result['offset'] = $this->offset;
         }
 
         if (!is_null($this->reversedStacks)) {
